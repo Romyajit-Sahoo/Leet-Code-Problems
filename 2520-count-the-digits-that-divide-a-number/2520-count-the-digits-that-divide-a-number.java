@@ -1,17 +1,18 @@
 class Solution {
     public int countDigits(int num) {
-        int count = 0 ;
-        String s = Integer.toString(num);
-        int[] digits = new int[s.length()];
+        int temp = num , count =0 ;
+        while(temp != 0){
+            int divd = temp % 10 ;
 
-        for (int i = 0; i < s.length(); i++) {
-            digits[i] = s.charAt(i) - '0';
-        }
-        for(int i = 0 ; i < digits.length ; i ++){
-            if(num % digits[i] == 0){
-                count++;
+            if(num % divd == 0 ){
+                count ++;
             }
+
+
+            temp = temp / 10 ;
+
+
         }
-        return count;
+        return count ;
     }
 }
